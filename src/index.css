@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-orange: #FF6B35;
+  --color-brand-orange-dark: #E55520;
+  --color-brand-black: #171717;
+  --color-brand-cream: #FFF8F0;
+  --color-brand-charcoal: #242424;
+  --color-brand-gold: #FFC857;
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FFF8F0;
+    color: #242424;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes qr-laser-sweep {
+  0% {
+    transform: translateY(0%);
+  }
+  50% {
+    transform: translateY(210px);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+.animate-qr-laser {
+  animation: qr-laser-sweep 2.2s ease-in-out infinite;
+}
